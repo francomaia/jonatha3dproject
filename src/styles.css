@@ -1,0 +1,192 @@
+:root {
+  --ui-bg: rgba(20, 24, 34, 0.72);
+  --ui-bg-hover: rgba(38, 44, 60, 0.92);
+  --ui-border: rgba(255, 255, 255, 0.14);
+  --ui-accent: #e23b2e;
+  --ui-text: #f4f5f7;
+  --ui-muted: #aab0bd;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1020;
+}
+
+#root {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+/* ---------- UI overlay ---------- */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.brand {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: var(--ui-text);
+  pointer-events: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--ui-muted);
+  font-weight: 500;
+}
+
+.brand .accent {
+  color: var(--ui-accent);
+}
+
+/* control panel */
+.controls {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--ui-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  max-width: calc(100% - 24px);
+}
+
+.controls button {
+  appearance: none;
+  border: 1px solid var(--ui-border);
+  background: transparent;
+  color: var(--ui-text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.08s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.controls button:hover {
+  background: var(--ui-bg-hover);
+}
+
+.controls button:active {
+  transform: translateY(1px);
+}
+
+.controls button.active {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: #fff;
+}
+
+.controls .sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 4px 2px;
+  background: var(--ui-border);
+}
+
+/* hint */
+.hint {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  text-align: right;
+  color: var(--ui-muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+  pointer-events: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hint b {
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+/* loading screen */
+.loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 35%, #1b2740 0%, #0b1020 70%);
+  color: var(--ui-text);
+  z-index: 50;
+}
+
+.loader .spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--ui-accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loader span {
+  font-size: 13px;
+  color: var(--ui-muted);
+  letter-spacing: 0.3px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .controls button {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+  .brand h1 {
+    font-size: 15px;
+  }
+  .hint {
+    display: none;
+  }
+}
